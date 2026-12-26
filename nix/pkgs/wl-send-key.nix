@@ -20,5 +20,7 @@ rustPlatform.buildRustPackage {
 
   inherit WAYLAND_XML EXT_TRANSIENT_SEAT_V1_XML VIRTUAL_KEYBOARD_XML;
 
+  cargoLock.lockFile = src + /Cargo.lock;
+
   meta.mainProgram = package.name;
 }
