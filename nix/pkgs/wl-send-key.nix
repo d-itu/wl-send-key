@@ -11,11 +11,14 @@
 let
   src = ../..;
   cargoToml = fromTOML (builtins.readFile (src + /Cargo.toml));
+  package = cargoToml.package;
 in
 rustPlatform.buildRustPackage {
-  pname = cargoToml.name;
-  inherit (cargoToml) version;
+  pname = package.name;
+  inherit (package) version;
   inherit src;
 
   inherit WAYLAND_XML EXT_TRANSIENT_SEAT_V1_XML VIRTUAL_KEYBOARD_XML;
+
+  meta.mainProgram = package.name;
 }
